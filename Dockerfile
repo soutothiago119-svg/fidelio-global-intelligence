@@ -32,7 +32,7 @@ RUN mkdir -p node_modules/.vite && chmod 777 node_modules node_modules/.vite
 
 COPY --chown=node:node . .
 # Verify the external access gate before shipping an image.
-RUN node --test server/standalone/fidelio-auth.test.mjs
+RUN node --test server/standalone/fidelio-auth.test.mjs src/layers/traffic/fidelioRealOnly.test.mjs
 # Pre-build assets instead of transforming thousands of modules on first user request.
 # Generate matching favicon, tablet and PWA icons from Fidelio's fingerprint SVG.
 RUN node scripts/generate-icons.mjs
