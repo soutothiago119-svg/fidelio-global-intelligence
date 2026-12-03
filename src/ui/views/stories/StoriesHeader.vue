@@ -72,11 +72,11 @@ onMounted(() => {
           :aria-label="t('Back to the globe')"
           @click="emit('home')"
         >
-          <svg class="eye" viewBox="0 0 775 520" aria-hidden="true">
+          <svg class="eye" viewBox="0 0 128 128" aria-hidden="true">
             <use href="#gevLogo" />
           </svg>
         </UiButton>
-        <span class="h-word" translate="no">FIDELIO <b>INTELLIGENCE</b></span>
+        <span class="h-word" translate="no">Fidelio <b>- Global Intelligence</b></span>
       </div>
       <nav ref="trail" class="h-tag s-trail" :aria-label="t('Breadcrumb')">
         <template v-if="screen === 'explore'">
@@ -138,7 +138,7 @@ onMounted(() => {
         >
           <path d="M19 12H5M11 6l-6 6 6 6" />
         </svg>
-        <span>{{ t('Back to GEV') }}</span>
+        <span>{{ t('Back to Fidelio') }}</span>
       </UiButton>
       <UiButton
         v-else
@@ -155,7 +155,7 @@ onMounted(() => {
         >
           <path d="M19 12H5M11 6l-6 6 6 6" />
         </svg>
-        <span>{{ t('GEV Stories') }}</span>
+        <span>{{ t('Fidelio Stories') }}</span>
       </UiButton>
     </div>
   </header>
