@@ -244,6 +244,16 @@ export function createRendering({ state: layerState, parts }) {
       ? filteredRoads.reduce((n, r) => n + (r.flow?.closure ? 1 : 0), 0)
       : 0;
 
+    // Fidelio real-only mode displays measured congestion lines, not fictional
+    // moving cars. Never call the synthetic dot generator in this mode.
+    if (layerState._realOnly) {
+      parts.animation.clearDots();
+      rebuildHeatLines(filteredRoads);
+      parts.retention.refreshCounts();
+      layerState._lastUpdate = Date.now();
+      return;
+    }
+
     // Fade distances must track the camera-to-AREA distance, not assume a
     // nadir view: oblique pitches put the loaded roads many km away even at
     // low altitude. Probe three roads and stretch the curves accordingly.
