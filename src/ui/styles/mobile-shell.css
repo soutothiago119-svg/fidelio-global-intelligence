@@ -100,9 +100,24 @@ body.mobile-shell #title-bar .title-logo {
   width: 58px;
 }
 
-body.mobile-shell #title-bar h1 > :not(.title-logo),
 body.mobile-shell #title-bar .subtitle {
   display: none;
+}
+
+/* Show the Fidelio name on tablets without covering camera controls on phones. */
+body.mobile-shell #title-bar #title-wordmark {
+  display: inline-block;
+  max-width: min(36vw, 340px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: clamp(10px, 1.55vw, 15px);
+  line-height: 1.3;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 690px) {
+  body.mobile-shell #title-bar #title-wordmark { display: none; }
 }
 
 body.mobile-shell #top-center-actions {
