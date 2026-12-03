@@ -57,7 +57,7 @@ test('Railway environment identification forces the gate', () => {
 });
 
 test('health route is limited and exempted for platform probes', () => {
-  assert.equal(request(HOSTED, undefined, '/__fidelio/healthz').status, 204);
+  assert.equal(request(HOSTED, undefined, '/__fidelio/healthz').status, 200);
   assert.equal(request(HOSTED, undefined, '/__fidelio/healthz2').status, 401);
 });
 
