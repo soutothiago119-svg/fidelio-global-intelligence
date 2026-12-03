@@ -162,6 +162,7 @@ export function createTrafficSource({
   }),
   roadModes,
   label,
+  realOnly = false,
 } = {}) {
   const modes = normalizeRoadModes(roadModes);
   if (label !== undefined && (typeof label !== 'string' || !label.trim()))
@@ -170,6 +171,7 @@ export function createTrafficSource({
   const api = {
     ...flow,
     roadModes: modes,
+    realOnly: realOnly === true,
     ...(label === undefined ? {} : { label }),
     prefetch: () => mapTiles.getMetadata().catch(() => {}),
     resetFlowTileCache() {
