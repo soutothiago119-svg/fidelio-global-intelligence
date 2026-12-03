@@ -34,6 +34,8 @@ COPY --chown=node:node . .
 # Verify the external access gate before shipping an image.
 RUN node --test server/standalone/fidelio-auth.test.mjs
 # Pre-build assets instead of transforming thousands of modules on first user request.
+# Generate matching favicon, tablet and PWA icons from Fidelio's fingerprint SVG.
+RUN node scripts/generate-icons.mjs
 RUN npm run build
 
 # Bind to all interfaces, otherwise the published port hits nothing. This does
