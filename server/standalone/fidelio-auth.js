@@ -29,7 +29,7 @@ export function fidelioAuthPlugin(env = process.env) {
   const middleware = (req, res, next) => {
     if (!required) return next();
     if ((req.url || '').split('?')[0] === '/__fidelio/healthz') {
-      res.writeHead(204, { 'Cache-Control': 'no-store' });
+      res.writeHead(200, { 'Cache-Control': 'no-store' });
       return res.end();
     }
     res.setHeader('Cache-Control', 'no-store');
