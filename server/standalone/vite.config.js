@@ -9,6 +9,7 @@ import { conformanceReferencesPlugin } from './conformance-references.js';
 import { googleTokenUnavailablePlugin } from './google-token-unavailable.js';
 import { standaloneVoiceTools } from './voiceTools.js';
 import { unwatchedRuntimeDirsPlugin } from './unwatched-cache.js';
+import { fidelioAuthPlugin } from './fidelio-auth.js';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 
@@ -39,8 +40,9 @@ export function standaloneConfig(
 ) {
   applyEnvFiles(() => loadEnv(mode, root, ''));
   const tools = standaloneVoiceTools();
-  return createBrowserViteConfig({
+  const config = createBrowserViteConfig({
     plugins: [
+      fidelioAuthPlugin(),
       ...localProviderPlugins({
         realtime: { tools },
         gemini: { tools },
@@ -61,6 +63,10 @@ export function standaloneConfig(
     allowedHosts: resolveAllowedHosts(process.env.GEV_ALLOWED_HOSTS),
     command,
   });
+  // In hosted mode this Vite instance is a production-facing API + asset
+  // server. Disable the unauthenticated development WebSocket/HMR upgrade.
+  if (process.env.FIDELIO_REQUIRE_AUTH === '1') config.server.hmr = false;
+  return config;
 }
 
 export default defineConfig(standaloneConfig);
