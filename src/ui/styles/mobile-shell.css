@@ -104,7 +104,7 @@ body.mobile-shell #title-bar .subtitle {
   display: none;
 }
 
-/* Show the Fidelio name on tablets without covering camera controls on phones. */
+/* Show the Fidelio brand on tablets and handsets without covering camera controls. */
 body.mobile-shell #title-bar #title-wordmark {
   display: inline-block;
   max-width: min(36vw, 340px);
@@ -117,6 +117,18 @@ body.mobile-shell #title-bar #title-wordmark {
 }
 
 @media (max-width: 690px) {
+  body.mobile-shell #title-bar .title-logo { width: 42px; }
+  body.mobile-shell #title-bar #title-wordmark {
+    display: inline-block;
+    max-width: min(38vw, 156px);
+    overflow: visible;
+    white-space: normal;
+    font-size: 10px;
+    letter-spacing: 0;
+    line-height: 1.2;
+  }
+}
+@media (max-width: 380px) {
   body.mobile-shell #title-bar #title-wordmark { display: none; }
 }
 
