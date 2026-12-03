@@ -33,6 +33,8 @@ RUN mkdir -p node_modules/.vite && chmod 777 node_modules node_modules/.vite
 COPY --chown=node:node . .
 # Verify the external access gate before shipping an image.
 RUN node --test server/standalone/fidelio-auth.test.mjs
+# Pre-build assets instead of transforming thousands of modules on first user request.
+RUN npm run build
 
 # Bind to all interfaces, otherwise the published port hits nothing. This does
 # not widen the Host allowlist: IP addresses and localhost are accepted, other
@@ -42,10 +44,10 @@ ENV PORT=4173
 EXPOSE 4173
 # node:slim has no curl, so probe with Node's built-in fetch. 127.0.0.1 is
 # always on the Host allowlist, and the generous start period covers Vite's
-# first-run dependency optimisation.
+# container start and the endpoint access gate.
 HEALTHCHECK --interval=30s --timeout=10s --start-period=30s --retries=3 \
   CMD ["node", "-e", "fetch('http://127.0.0.1:'+(Number.parseInt(process.env.PORT,10)||4173)+'/__fidelio/healthz').then((r)=>process.exit(r.ok?0:1),()=>process.exit(1))"]
-# The launcher is `npm run dev` plus one step: it trusts the container's
-# gateway address for Provider Settings, because that is where Docker delivers
-# the host's own browser from (never 127.0.0.1). See scripts/docker-start.mjs.
-CMD ["node", "scripts/docker-start.mjs"]
+# Production browser assets are prebuilt; Vite preview still runs the original
+# API provider middlewares via configurePreviewServer. Never run the public site
+# using the development transform server.
+CMD ["sh", "-c", "exec ./node_modules/.bin/vite preview --host 0.0.0.0 --port ${PORT:-4173} --strictPort"]
