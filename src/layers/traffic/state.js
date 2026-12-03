@@ -7,6 +7,7 @@ import { FLOW_BUCKET_COLORS } from './policy.js';
 
 export function createState({ source }) {
   const layerState = {};
+  layerState._realOnly = source?.realOnly === true;
   /** The host's offered road sources (createTrafficSource `roadModes`). */
   layerState._roadModes = normalizeRoadModes(source?.roadModes);
   layerState._roadMode =
@@ -156,7 +157,7 @@ export function createState({ source }) {
 
   /** @type {'sim'|'hide'} Live-mode treatment of roads without flow data. */
 
-  layerState._uncoveredMode = 'sim';
+  layerState._uncoveredMode = layerState._realOnly ? 'hide' : 'sim';
 
   /**
    * Jam-viz prototype mode: 'density' = deep-jam density boost + platoon queues
@@ -175,8 +176,8 @@ export function createState({ source }) {
    * the surface, and the moving dots. Live mode only for lines — the keyless
    * simulation has no flow to color them with.
    */
-  layerState._showLines = false;
-  layerState._showDots = true;
+  layerState._showLines = layerState._realOnly;
+  layerState._showDots = !layerState._realOnly;
 
   /**
    * Road lines (congestion heat-lines, or the flow lines): a lines draw set

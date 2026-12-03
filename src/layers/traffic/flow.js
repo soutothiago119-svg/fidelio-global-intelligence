@@ -101,7 +101,9 @@ export function createFlow({ state: layerState, services, parts, source }) {
           layerState._flowStatusUnavailable = true;
           layerState._flowStatusKnown = true;
           console.warn(
-            '[Data:Traffic] TomTom status unreachable — simulated traffic:',
+            layerState._realOnly
+              ? '[Data:Traffic] TomTom unavailable — real-only mode shows no synthetic cars:'
+              : '[Data:Traffic] TomTom status unreachable — simulated traffic:',
             e?.message || e,
           );
         });

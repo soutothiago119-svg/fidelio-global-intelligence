@@ -1,8 +1,8 @@
 {
   "id": ".",
-  "name": "Fidelio — Global Intelligence",
+  "name": "Fidelio - Global Intelligence",
   "short_name": "Fidelio",
-  "description": "Fidelio Global Intelligence: browser-based geospatial visualization built on God's Eye View.",
+  "description": "Geospatial intelligence from real-source feeds. Satellite positions are orbit estimates based on public orbital elements.",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",

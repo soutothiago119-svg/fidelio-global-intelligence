@@ -847,9 +847,9 @@ body.cockpit-mode #cockpit-cloud-effects.active {
   align-items: center;
   gap: 12px;
   font-family: var(--font-mono);
-  font-size: 26px;
+  font-size: clamp(15px, 1.35vw, 21px);
   font-weight: 600;
-  letter-spacing: 8px;
+  letter-spacing: 2px;
   color: var(--text-primary);
   text-shadow: 0 0 30px var(--accent-glow);
   position: relative;
@@ -936,7 +936,7 @@ body.cockpit-mode #cockpit-cloud-effects.active {
 }
 
 .brand-logo {
-  aspect-ratio: 775 / 520;
+  aspect-ratio: 1 / 1;
   overflow: visible;
   pointer-events: none;
 }

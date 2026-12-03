@@ -55,7 +55,12 @@ export function createStandaloneLayerSources(
     }),
     cctv: createCctvSource(),
     radio: createRadioSource(),
-    traffic: createTrafficSource({ mapTiles: trafficTiles }),
+    traffic: createTrafficSource({
+      mapTiles: trafficTiles,
+      roadModes: ['tomtom'],
+      realOnly: true,
+      label: 'TomTom — measured traffic flow (no simulated vehicles)',
+    }),
     transit: createTransitSource(),
     rail: createRailSource(),
     bikeshare: createBikeshareSource(),

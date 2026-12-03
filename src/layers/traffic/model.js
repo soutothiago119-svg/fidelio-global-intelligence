@@ -347,7 +347,7 @@ export function createModel({ state: layerState, services, parts }) {
       // has to BE the error text or the steady state reverts to a bare
       // "TomTom daily budget reached" that never says what is on screen.
       // The reason is ours (flow.js marks it) or carries an HTTP code.
-      const degraded = t('SIMULATED — {reason}', {
+      const degraded = t(layerState._realOnly ? 'UNAVAILABLE — {reason}' : 'SIMULATED — {reason}', {
         reason: translateKnown(flowError),
       });
       return { mode, error: degraded, loadingLabel: degraded };
@@ -423,6 +423,12 @@ export function createModel({ state: layerState, services, parts }) {
     // Keyless simulation — one terse line that names the mode and the remedy
     // (owner's copy shape). The chip's own progress text carries "working";
     // this line must never imply a live feed.
+    if (layerState._realOnly) {
+      const unavailable = statusUnavailable
+        ? t('UNAVAILABLE — TomTom traffic service unreachable')
+        : t('UNAVAILABLE — configure TomTom key for measured traffic');
+      return { mode, error: unavailable, loadingLabel: unavailable };
+    }
     return {
       mode,
       error: null,

@@ -41,3 +41,27 @@ The health endpoint `/__fidelio/healthz` returns HTTP 200 without credentials fo
 ### Security note
 
 HTTP Basic is a simple access gate for a private prototype, not a full production multi-user authentication service. Use HTTPS, keep credentials private, and use a separate login gateway/SSO, monitoring, and quota controls if later expanding to multiple users. The original application is local-first; consult its [SECURITY.md](SECURITY.md) before widening access.
+
+
+## Fidelio fingerprint identity and data-integrity defaults
+
+- The on-screen wordmark is **Fidelio - Global Intelligence**, on desktop and in a compact form on tablets.
+- The original eye logo is replaced with an original vector fingerprint mark; the Docker build generates favicon and PWA raster icons from that mark.
+- The original God's Eye View author and MIT licensing remain credited in the repository.
+
+### Actual data versus visualization
+
+Fidelio uses the original platform's provider-backed feeds. They are **not fabricated by the Fidelio fork**. However, live and measured are not synonyms: the source may provide delayed, cached or incomplete records, and the UI reports those states according to the underlying provider.
+
+| Layer | Source / method | What the symbols mean |
+| --- | --- | --- |
+| Satellites | CelesTrak orbital elements (TLE) via the server proxy | Positions **computed** from real orbital elements, not direct real-time GPS observations |
+| Civil aircraft | OpenSky / configured ADS-B fallback | Reported aircraft states with upstream latency/coverage limitations |
+| Military aircraft | Configured readsb/ADS-B source | Reported positions, as available from source |
+| Vessels | AISstream when `AISSTREAM_API_KEY` is configured | Reported AIS observations, otherwise unavailable |
+| Earthquakes | USGS feed | Recorded earthquakes; subject to source latency |
+| Street Traffic | **TomTom-only** in Fidelio | Measured road-segment congestion **lines**; no virtual cars or extrapolated moving dots |
+
+**Strict traffic policy:** the standalone source offers only `tomtom`, has `realOnly: true`, hides uncovered roads, and does not spawn synthetic dots. When no TomTom key or upstream traffic is available, the traffic layer shows an unavailable reason rather than inventing cars. Configure the real `TOMTOM_API_KEY` variable in Railway to activate TomTom traffic feeds (respecting the provider's terms and quota). The configuration rejects a UI attempt to restore synthetic traffic dots.
+
+Live sources remain user-selectable to avoid unrequested quota spending. Historical replays and orbital projections are explicitly distinct from direct sensor readings; the application does not invent measurements when upstream data is unavailable.

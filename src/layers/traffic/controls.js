@@ -133,6 +133,7 @@ export function createControls({ state: layerState, parts, source }) {
       }
       if (
         typeof params.dots === 'boolean' &&
+        !layerState._realOnly &&
         params.dots !== layerState._showDots
       ) {
         layerState._showDots = params.dots;
@@ -178,7 +179,7 @@ export function createControls({ state: layerState, parts, source }) {
       // data-integrity view). Owner-explorable; re-render applies on the next
       // camera-driven load.
       if (params.uncoveredRoads === 'sim' || params.uncoveredRoads === 'hide') {
-        layerState._uncoveredMode = params.uncoveredRoads;
+        layerState._uncoveredMode = layerState._realOnly ? 'hide' : params.uncoveredRoads;
       }
       // Jam-viz prototype toggle (owner A/B): 'none' = shipped main behavior;
       // live mode only, applies on the next camera-driven load like the
@@ -256,7 +257,9 @@ export function createControls({ state: layerState, parts, source }) {
       };
       // Lines need live flow. Dots, once hidden (a live choice, a restore or
       // a share link), stay offered so they can always be shown again.
-      const toggles = live ? [lines, dots] : layerState._showDots ? [] : [dots];
+      const toggles = layerState._realOnly
+        ? live ? [lines] : []
+        : live ? [lines, dots] : layerState._showDots ? [] : [dots];
       return {
         chips: [
           ...(modes.length > 1
