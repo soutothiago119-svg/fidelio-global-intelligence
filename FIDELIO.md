@@ -26,7 +26,7 @@ A browser-hosted, Fidelio-branded deployment of the open-source [God's Eye View]
 | `HOST=0.0.0.0` | Bind inside the container |
 | `PORT=4173` | Container HTTP port |
 
-The health endpoint `/__fidelio/healthz` returns HTTP 204 without credentials for Railway health checks. All other HTTP requests (including API calls and static assets) require the same credentials. Do not store upstream API keys or auth passwords in repository files, front-end JavaScript or screenshots.
+The health endpoint `/__fidelio/healthz` returns HTTP 200 without credentials for Railway health checks. All other HTTP requests (including API calls and static assets) require the same credentials. Do not store upstream API keys or auth passwords in repository files, front-end JavaScript or screenshots.
 
 ## Publishing checklist
 
