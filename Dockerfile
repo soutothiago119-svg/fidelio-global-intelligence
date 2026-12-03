@@ -31,6 +31,8 @@ RUN npm ci
 RUN mkdir -p node_modules/.vite && chmod 777 node_modules node_modules/.vite
 
 COPY --chown=node:node . .
+# Verify the external access gate before shipping an image.
+RUN node --test server/standalone/fidelio-auth.test.mjs
 
 # Bind to all interfaces, otherwise the published port hits nothing. This does
 # not widen the Host allowlist: IP addresses and localhost are accepted, other
